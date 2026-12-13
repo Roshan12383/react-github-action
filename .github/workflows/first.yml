@@ -14,9 +14,13 @@ jobs:
     steps:
       - name: checkout
         uses: actions/checkout@v4
+
+      - name: setup node install
+        uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
+
 
       - name: install dependency
         run: npm ci
@@ -26,3 +30,10 @@ jobs:
 
       - name: make react build
         run: npm run build
+
+      - name: create artifacts 
+        run: actions/upload-artifact@v4
+        with: 
+          name: react build
+          path: /dist
+          retention-days: 7
