@@ -9,7 +9,7 @@ on:
     #   - qa
 
 jobs:
-  first-job:
+  lint-job:
     runs-on: ubuntu-latest
     steps:
       - name: checkout
@@ -21,12 +21,29 @@ jobs:
           node-version: 24
           cache: npm
 
-
       - name: install dependency
         run: npm ci
 
       - name: run ESLint in app
         run: npm run lint
+
+
+
+jobs:
+  build-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: setup node install
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: install dependency
+        run: npm ci
 
       - name: make react build
         run: npm run build
